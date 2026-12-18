@@ -829,7 +829,7 @@ footer .logo .logo-img{width:76px;height:76px;box-shadow:0 0 0 3px rgba(255,255,
         <details><summary>Est-ce que je m'engage à réserver ?</summary><p>Non. La demande est gratuite et sans engagement. Vous recevez une sélection de logements et vous décidez de la suite.</p></details>
         <details><summary>Mon budget, c'est par nuit ou pour tout le séjour ?</summary><p>Comme vous préférez : choisissez « Par nuit » ou « Pour tout le séjour » à l'étape Budget. Dans les deux cas, il s'agit du prix pour l'ensemble des voyageurs.</p></details>
         <details><summary>Pourquoi un budget idéal et un budget maximum ?</summary><p>L'idéal est le prix que vous aimeriez payer ; le maximum est la limite à ne pas dépasser. Nous cherchons au plus près de l'idéal, et ne vous proposons jamais plus cher que le maximum.</p></details>
-        <details><summary>À partir de quel budget les promotions s'appliquent-elles ?</summary><p>À partir de 250&nbsp;€ pour l'ensemble du séjour (et non par nuit). En dessous, vous pouvez quand même nous envoyer votre demande : nous cherchons un logement qui correspond, mais sans promotion.</p></details>
+        <details><summary>À partir de quel budget les promotions s'appliquent-elles ?</summary><p>À partir de 250&nbsp;€ pour l'ensemble du séjour (et non par nuit).</p></details>
         <details><summary>Le prix est-il garanti ?</summary><p>Les prix sont ceux fixés par les hôtes sur Airbnb et dépendent des disponibilités au moment de la recherche. Nous cherchons ce qui correspond le mieux à votre budget, sans pouvoir garantir un tarif à l'avance.</p></details>
         <details><summary>Que deviennent mes données ?</summary><p>Elles servent uniquement à traiter votre demande et à vous recontacter. Elles sont conservées <span data-cfg="conservation">12 mois</span> au maximum, et vous pouvez demander leur suppression à tout moment.</p></details>
       </div>
@@ -1241,7 +1241,7 @@ function paintBudget(from) {
   } else if (total >= PROMO_MIN) {
     pr.className = "promo ok"; pr.innerHTML = `Votre séjour atteint le minimum de <b>${eur(PROMO_MIN)}</b> : les promotions peuvent s'appliquer.`;
   } else {
-    pr.className = "promo bas"; pr.innerHTML = `Les promotions s'appliquent à partir de <b>${eur(PROMO_MIN)}</b> pour l'ensemble du séjour. Avec un budget d'environ <b>${eur(total)}</b>, vous pouvez envoyer votre demande, mais sans promotion.`;
+    pr.className = "promo"; pr.innerHTML = `Les promotions s'appliquent à partir de <b>${eur(PROMO_MIN)}</b> de budget pour l'ensemble du séjour.`;
   }
   if (touched.has("budget")) check("budget");
 }
