@@ -98,7 +98,7 @@ button{font-family:inherit}
 .fbtn .v{font-size:17px;font-weight:700;display:flex;align-items:baseline;gap:8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fbtn .v.ph{color:var(--gris-c);font-weight:500}
 .fbtn .v small{font-size:13px;font-weight:700;color:var(--gris)}
-.fbtn.err{box-shadow:inset 0 -2px 0 var(--erreur)}
+.fbtn.err{display:flex;box-shadow:inset 0 -2px 0 var(--erreur)}
 .fbtn.err .k{color:var(--erreur)}
 .swap{position:absolute;right:16px;top:64px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--ligne);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--navy);z-index:2;transition:transform .25s}
 .swap:hover{border-color:var(--navy)}
@@ -453,6 +453,9 @@ dialog .x{float:right;width:40px;height:40px;border-radius:50%;border:0;backgrou
 .nights{display:inline-block;margin-left:6px;background:var(--bleu-c);color:var(--navy);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle}
 .seg-type{display:flex;justify-content:center;gap:8px;margin:0 0 18px}
 .est{margin:10px 0 0;font-size:14px;color:var(--gris);text-align:center}
+.promo{margin:12px auto 0;max-width:520px;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.45;text-align:center;background:#F1F4F9;color:var(--texte)}
+.promo.ok{background:#E8F4EA;color:#1F5E2E}
+.promo.bas{background:#FDF0DF;color:#7A4A0C}
 .est b{color:var(--navy)}
 .chk{position:relative}
 .chk input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -482,7 +485,7 @@ dialog .x{float:right;width:40px;height:40px;border-radius:50%;border:0;backgrou
 .rule svg{width:26px;height:26px;color:var(--or);flex:none;margin-top:2px}
 .rule b{display:block;color:#fff;font-size:16px}
 .rule span{color:#B9C5DC;font-size:14px}
-@media (min-width:900px){.rules{grid-template-columns:1fr 1fr;gap:20px}}
+@media (min-width:900px){.rules{grid-template-columns:repeat(3,1fr);gap:20px}}
 
 /* Logo de la marque */
 .logo .logo-img{width:42px;height:42px;border-radius:50%;display:block;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
@@ -626,6 +629,7 @@ footer .logo .logo-img{width:76px;height:76px;box-shadow:0 0 0 3px rgba(255,255,
                   <p class="bsum" id="bsum" aria-live="polite"></p>
                 </div>
                 <p class="est" id="est"></p>
+                <p class="promo" id="promo" aria-live="polite"></p>
                 <div class="err" style="text-align:center">Corrigez votre budget pour continuer : l'idéal ne peut pas dépasser le maximum.</div>
               </div>
             </fieldset>
@@ -763,6 +767,8 @@ footer .logo .logo-img{width:76px;height:76px;box-shadow:0 0 0 3px rgba(255,255,
       <div class="rules rv">
         <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Réservation 1 mois à l'avance au maximum</b><span>La date d'arrivée doit se situer dans le mois qui suit votre demande.</span></div></div>
         <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg><div><b>Informations envoyées 10 jours avant</b><span>Vous recevez les informations de votre séjour 10 jours avant votre arrivée.</span></div></div>
+      
+        <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><b>Promotions dès 250&nbsp;€ de séjour</b><span>Les promotions s'appliquent quand le budget de l'ensemble du séjour atteint au moins 250&nbsp;€.</span></div></div>
       </div>
     </div>
   </section>
@@ -823,6 +829,7 @@ footer .logo .logo-img{width:76px;height:76px;box-shadow:0 0 0 3px rgba(255,255,
         <details><summary>Est-ce que je m'engage à réserver ?</summary><p>Non. La demande est gratuite et sans engagement. Vous recevez une sélection de logements et vous décidez de la suite.</p></details>
         <details><summary>Mon budget, c'est par nuit ou pour tout le séjour ?</summary><p>Comme vous préférez : choisissez « Par nuit » ou « Pour tout le séjour » à l'étape Budget. Dans les deux cas, il s'agit du prix pour l'ensemble des voyageurs.</p></details>
         <details><summary>Pourquoi un budget idéal et un budget maximum ?</summary><p>L'idéal est le prix que vous aimeriez payer ; le maximum est la limite à ne pas dépasser. Nous cherchons au plus près de l'idéal, et ne vous proposons jamais plus cher que le maximum.</p></details>
+        <details><summary>À partir de quel budget les promotions s'appliquent-elles ?</summary><p>À partir de 250&nbsp;€ pour l'ensemble du séjour (et non par nuit). En dessous, vous pouvez quand même nous envoyer votre demande : nous cherchons un logement qui correspond, mais sans promotion.</p></details>
         <details><summary>Le prix est-il garanti ?</summary><p>Les prix sont ceux fixés par les hôtes sur Airbnb et dépendent des disponibilités au moment de la recherche. Nous cherchons ce qui correspond le mieux à votre budget, sans pouvoir garantir un tarif à l'avance.</p></details>
         <details><summary>Que deviennent mes données ?</summary><p>Elles servent uniquement à traiter votre demande et à vous recontacter. Elles sont conservées <span data-cfg="conservation">12 mois</span> au maximum, et vous pouvez demander leur suppression à tout moment.</p></details>
       </div>
@@ -1122,6 +1129,7 @@ $("#cal").addEventListener("click", e => {
   const b = e.target.closest(".day"); if (!b || b.disabled) return;
   const d = b.dataset.d;
   if (!tmp.d1 || tmp.d2) tmp = { d1: d, d2: null }; else tmp.d2 = d;
+  if (tmp.d1 && tmp.d2) { trip.d1 = tmp.d1; trip.d2 = tmp.d2; renderTrip(); hideErr(); }   // dates gardées même sans cliquer sur « Valider »
   renderCal(); $(`.day[data-d="${d}"]`)?.focus();
 });
 $("#cal-ok").addEventListener("click", () => { trip.d1 = tmp.d1; trip.d2 = tmp.d2; renderTrip(); hideErr(); close(false); $("#f-dates").focus(); });
@@ -1152,7 +1160,7 @@ function hideErr() { $("#search-err").hidden = true; }
 $("#search").addEventListener("submit", e => {
   e.preventDefault(); $$(".fbtn.err").forEach(b => b.classList.remove("err"));
   if (!trip.dest) return showErr("Choisissez votre destination.", "#f-dest");
-  if (!trip.d1 || !trip.d2) return showErr("Choisissez vos dates d'arrivée et de départ.", "#f-dates");
+  if (!trip.d1 || !trip.d2) { showErr("Choisissez vos dates d'arrivée et de départ.", "#f-dates"); setTimeout(() => { renderCal(); open("#pop-dates", $("#f-dates")); }, 0); return; }
   if (trip.d1 > MAX_ARR) return showErr(`La réservation se fait au maximum 1 mois à l'avance : choisissez une arrivée avant le ${fmtLong(MAX_ARR)}.`, "#f-dates");
   hideErr(); startDemande();
 });
@@ -1184,6 +1192,7 @@ $("#trip-edit").addEventListener("click", () => { scrollTo({ top: 0, behavior: "
 const B = { min: 0, cible: 80, max: 120 };
 const btype = () => radio("budget_type");
 function budgetOk() { return [B.min, B.cible, B.max].every(v => Number.isFinite(v) && v >= 0 && v <= 50000) && B.cible <= B.max && B.max >= 10; }
+const PROMO_MIN = 250;   // budget minimum du séjour pour bénéficier des promotions (€)
 function paintBudget(from) {
   const R = RMAX[btype()];
   ["max","cible"].forEach(k => { $("#r-" + k).max = R; $("#r-" + k).step = R / 120; });
@@ -1200,6 +1209,16 @@ function paintBudget(from) {
       ? `Pour ${plural(n, "nuit")}, votre budget idéal représente environ <b>${eur(B.cible * n)}</b> au total.`
       : `Pour ${plural(n, "nuit")}, votre budget idéal représente environ <b>${eur(Math.round(B.cible / n))}</b> par nuit.`;
   } else $("#est").textContent = "";
+  // Promotions : à partir de 250 € pour l'ensemble du séjour
+  const total = btype() === "nuit" ? (trip.d1 && trip.d2 ? B.cible * nuits() : null) : B.cible;
+  const pr = $("#promo");
+  if (total === null || !budgetOk()) {
+    pr.className = "promo"; pr.innerHTML = `Les promotions s'appliquent à partir de <b>${eur(PROMO_MIN)}</b> de budget pour l'ensemble du séjour.`;
+  } else if (total >= PROMO_MIN) {
+    pr.className = "promo ok"; pr.innerHTML = `Votre séjour atteint le minimum de <b>${eur(PROMO_MIN)}</b> : les promotions peuvent s'appliquer.`;
+  } else {
+    pr.className = "promo bas"; pr.innerHTML = `Les promotions s'appliquent à partir de <b>${eur(PROMO_MIN)}</b> pour l'ensemble du séjour. Avec un budget d'environ <b>${eur(total)}</b>, vous pouvez envoyer votre demande, mais sans promotion.`;
+  }
   if (touched.has("budget")) check("budget");
 }
 function fromRange(which) {
